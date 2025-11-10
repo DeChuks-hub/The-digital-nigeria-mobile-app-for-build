@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "547109476576",
+    "project_id": "event-app-97687",
+    "storage_bucket": "event-app-97687.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:547109476576:android:f9ef2d11b93a13328c1885",
+        "android_client_info": {
+          "package_name": "com.nigeriaenergysummit.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNfsr7q62tESxrRiINlrEyhdgm6Cfsl5Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

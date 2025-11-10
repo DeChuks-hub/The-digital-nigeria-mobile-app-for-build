@@ -1,0 +1,6 @@
+﻿flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/digital_nigeria_logo.png"
+  adaptive_icon_background: "#00A651"
+  adaptive_icon_foreground: "assets/images/digital_nigeria_logo.png"
