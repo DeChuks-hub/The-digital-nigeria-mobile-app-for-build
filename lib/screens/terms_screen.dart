@@ -201,7 +201,7 @@ class _TermsScreenState extends State<TermsScreen> with TickerProviderStateMixin
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'DIGITAL NIGERIA',
+                                'DIGITAL NIGERIA INTERNATIONAL',
                                 style: GoogleFonts.inter(
                                   fontSize: 24,
                                   fontWeight: FontWeight.w900,

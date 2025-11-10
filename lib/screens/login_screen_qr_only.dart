@@ -163,7 +163,7 @@ class LoginScreenQROnly extends HookWidget {
                             child: Column(
                               children: [
                                 Text(
-                                  'DIGITAL NIGERIA',
+                                  'DIGITAL NIGERIA INTERNATIONAL CONFERENCE',
                                   style: GoogleFonts.inter(
                                     fontSize: 38,
                                     fontWeight: FontWeight.w900,
@@ -320,9 +320,26 @@ class LoginScreenQROnly extends HookWidget {
                         final v = value.clamp(0.0, 1.0);
                         return Opacity(
                           opacity: v,
-                          child: const Text(
-                            '© 2025 Digital Nigeria',
-                            style: TextStyle(fontSize: 13, color: Colors.white70),
+                          child: Column(
+                            children: [
+                              const Text(
+                                '© 2025 Digital Nigeria International Conference',
+                                style: TextStyle(fontSize: 13, color: Colors.white70),
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 8),
+                              const Text(
+                                'Event Organizer: Brevity Anderson',
+                                style: TextStyle(fontSize: 13, color: Colors.white70),
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 4),
+                              const Text(
+                                'Powered by NITDA',
+                                style: TextStyle(fontSize: 13, color: Colors.white70),
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
                           ),
                         );
                       },

@@ -9,6 +9,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:sprung/sprung.dart';
 import '../services/api_service.dart';
+import '../services/api_service_v2.dart';
 import '../data/upcoming_sessions_service.dart';
 import '../data/agenda_service.dart';
 import '../utils/token_manager.dart';
@@ -128,9 +129,37 @@ class HomeScreen extends HookWidget {
         }
       }
       
+      // Load live updates from API
+      Future<void> loadLiveUpdates() async {
+        try {
+          final apiService = ApiServiceV2();
+          final response = await apiService.getEventUpdates();
+          
+          if (response['success'] == true && response['data'] != null) {
+            final updates = response['data'] as List<dynamic>;
+            final formattedUpdates = updates.take(3).map((update) {
+              return {
+                'title': update['title'] ?? update['message'] ?? 'Event Update',
+                'time': _formatTimeAgo(update['created_at'] ?? update['updated_at'] ?? ''),
+                'icon': Icons.campaign,
+                'color': const Color(0xFF00A651),
+              };
+            }).toList();
+            
+            if (formattedUpdates.isNotEmpty) {
+              liveUpdates.value = formattedUpdates;
+            }
+          }
+        } catch (e) {
+          print('Error loading live updates: $e');
+          // Keep mock data if API fails
+        }
+      }
+      
       loadStarredCount();
       loadUpcomingSessions();
       loadAgendaCount();
+      loadLiveUpdates();
       
       return null;
     }, []);
@@ -369,7 +398,7 @@ class HomeScreen extends HookWidget {
                                   stops: [0.0, headerValue * 0.5, headerValue, 1.0],
                                 ).createShader(bounds),
                                 child: Text(
-                                  'DIGITAL NIGERIA',
+                                  'DIGITAL NIGERIA INTERNATIONAL CONFERENCE',
                                   style: GoogleFonts.inter(
                                     fontSize: 22,
                                     fontWeight: FontWeight.w900,
@@ -1355,6 +1384,26 @@ class HomeScreen extends HookWidget {
         ),
       ),
     );
+  }
+
+  String _formatTimeAgo(String dateString) {
+    try {
+      final date = DateTime.parse(dateString);
+      final now = DateTime.now();
+      final difference = now.difference(date);
+
+      if (difference.inDays > 0) {
+        return '${difference.inDays} day${difference.inDays == 1 ? '' : 's'} ago';
+      } else if (difference.inHours > 0) {
+        return '${difference.inHours} hour${difference.inHours == 1 ? '' : 's'} ago';
+      } else if (difference.inMinutes > 0) {
+        return '${difference.inMinutes} minute${difference.inMinutes == 1 ? '' : 's'} ago';
+      } else {
+        return 'Just now';
+      }
+    } catch (e) {
+      return 'Recently';
+    }
   }
 }
 

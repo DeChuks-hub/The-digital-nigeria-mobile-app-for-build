@@ -47,7 +47,7 @@ class ApiConfig {
   static String rejectConnection(String id) => '/admin/connections/$id/reject'; // POST - Reject connection
   
   // 📡 LIVE FEED ENDPOINTS (Authenticated)
-  static const String eventUpdates = '/admin/event-updates';           // GET - Get latest event updates
+  static const String eventUpdates = '/event-updates';           // GET - Get latest event updates
   static const String liveFeeds = '/admin/live-feeds';                 // GET - Fetch live feeds (also POST - Create)
   static String liveFeedById(String id) => '/admin/live-feeds/$id';    // GET - Fetch single (also PUT - Update, DELETE)
   static const String liveFeedUpdates = '/admin/live-feeds/updates';   // GET - Fetch live feed updates
@@ -71,8 +71,8 @@ class ApiConfig {
   static const String verifyPayment = '/registration/verify-payment'; // DEPRECATED
   
   // Paystack integration
-  static const String paystackPublicKey = 'pk_test_YOUR_PAYSTACK_PUBLIC_KEY';
-  static const String paystackSecretKey = 'sk_test_YOUR_PAYSTACK_SECRET_KEY';
+  static const String paystackPublicKey = 'pk_test_25fe587756913b0145028b58b5a174db21ce9f18';
+  static const String paystackSecretKey = 'sk_test_43e8b2a8425443186d1d3e8f4a4654f9e4173919';
   
   // Request timeout
   static const Duration timeout = Duration(seconds: 30);
